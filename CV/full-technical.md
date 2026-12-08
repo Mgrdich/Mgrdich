@@ -18,7 +18,7 @@ Forward Deployed Engineer leading delivery teams and bringing AI-native engineer
 - **Front end:** React, Redux, React Query, Next.js, Vue and Nuxt, AngularJS, jQuery, React Native, Electron, styled-components, Material UI, Vite
 - **Back end:** Node.js, Express, Spring Boot, REST APIs, WebSockets, microservices
 - **Data and messaging:** Apache Kafka (through Kafka UI), MongoDB, Redis, MySQL, RabbitMQ, Firebase
-- **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development, GitHub Copilot
+- **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development
 - **Tooling:** Docker, Git and GitHub Actions, pnpm, React Testing Library
 
 ## Experience
@@ -110,5 +110,5 @@ Contributing to open source since before AI coding tools.
 - **AI product delivery:** use-case discovery, Claude activations, proofs of concept
 - **Modernization:** making legacy codebases AI-ready, documentation-driven refactoring
 - **Technical leadership:** client-facing tech lead, estimation, team onboarding
-- **AI-native development:** spec-driven development, Claude Code, GitHub Copilot, agent workflows
+- **AI-native development:** spec-driven development, Claude Code, agent workflows
 - **Spoken languages:** English, Arabic and Armenian (native), French (beginner)

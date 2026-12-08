@@ -111,7 +111,7 @@ High level (used on the short card):
 - **Application development:** web front ends, mobile, microservices
 - **Modernization:** making legacy codebases AI-ready, documentation-driven refactoring
 - **Technical leadership:** client-facing tech lead, estimation, team onboarding
-- **AI-native development:** spec-driven development, Claude Code, GitHub Copilot, agent workflows
+- **AI-native development:** spec-driven development, Claude Code, agent workflows
 
 Detailed (languages, frameworks, cloud, tools; used on the full CV):
 
@@ -121,7 +121,7 @@ Collected from GitHub (own repositories and merged pull requests) and LinkedIn o
 - **Front end:** React, Redux, React Query, Next.js, Vue and Nuxt, AngularJS, jQuery, React Native, Electron, styled-components, Material UI, Vite
 - **Back end:** Node.js, Express, Spring Boot, REST APIs, WebSockets (socket.io), microservices
 - **Data and messaging:** Apache Kafka (through Kafka UI), MongoDB, Redis, MySQL, RabbitMQ, Firebase
-- **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development, GitHub Copilot
+- **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development
 - **Tooling:** Docker, Git and GitHub Actions, pnpm, React Testing Library
 - TODO: cloud platforms, CI systems and databases used on client work, which GitHub does not show.
 

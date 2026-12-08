@@ -20,6 +20,16 @@ This is my GitHub profile repository. It is **public**: everything pushed here i
 - `CV/versions/` is written only by `python3 CV/build.py save`. Save a version only when I ask.
 - After changing a CV, build it and check the page count: the short card is one page, the full CVs are two.
 
+## GitHub as a source
+
+My GitHub account (`Mgrdich`) is a source of facts for the CV, alongside what I tell you and LinkedIn. The open-source section and the technical skills list were built from it.
+
+- Use `gh` to read it: merged pull requests and issues I opened in other people's repositories, and the languages and tools in my own public repositories.
+- Count only what GitHub shows, and write the date you checked next to the numbers in `CV/profile.md`. Re-check before quoting a count that is more than a few months old.
+- My own repositories are practice projects, not open-source contributions. Use them as evidence for skills only; do not list them on a CV unless I ask.
+- Work in private or company repositories is client work: describe it through the profile's anonymised wording, never by repository name.
+- LinkedIn cannot be read automatically. Ask me for screenshots or the PDF export.
+
 ## Commands
 
 ```sh
