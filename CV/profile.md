@@ -45,7 +45,7 @@ Source for employers, titles and dates: LinkedIn screenshots supplied 2026-12-08
 - The unit is one of the top performers by value delivered across the client's engineering organization, as the customer's own reports show.
 - How: brought in spec-driven development and the newest AI-native engineering practices, built the AI harness and agentic workflows the team ships with, and set how people and agents work together.
 - The team delivered a major phase one month ahead of schedule.
-- Stack: Kotlin, Java, Spring Boot, React, TypeScript, Redux; Python for plugins and scripts.
+- Stack: Kotlin, Java, Spring Boot, React, TypeScript, Redux; Python for plugins and scripts; AWS services (TODO: which ones).
 - TODO: scale, the numbers behind "top performer".
 
 ### AI knowledge base, same client
@@ -95,7 +95,7 @@ Client is confidential: say "media production company". Came after the media-ass
 - My part: created a big event-driven platform for communication between the large applications inside it (file system, notifications, inbox and others).
 - My part: turned it into a desktop application with Electron, did the same work with Tauri, and handled all of its CI/CD pipeline.
 - Related public trace: the Electron and `window.open` issues I filed upstream in mid-2023 (see Open source).
-- Stack: React, TypeScript, Python, FastAPI, Electron, Tauri.
+- Stack: React, TypeScript, Python, FastAPI, Electron, Tauri, AWS services (TODO: which ones).
 - TODO: what the pipelines ran on, team size.
 
 ### Media-asset and speech-production system, audiobook publisher (2022 – 2023)
@@ -144,7 +144,7 @@ Collected from GitHub (own repositories and merged pull requests) and LinkedIn o
 - **Back end:** Node.js, Express, Spring Boot, FastAPI, Cloudflare Workers, REST APIs, WebSockets (socket.io), microservices
 - **Data and messaging:** Apache Kafka (through Kafka UI), MongoDB, Redis, MySQL, RabbitMQ, Firebase, Cloudflare D1
 - **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development
-- **Tooling:** Docker, Git and GitHub Actions, pnpm, React Testing Library, Playwright
+- **Cloud and tooling:** AWS, Docker, Git and GitHub Actions, pnpm, React Testing Library, Playwright
 - TODO: cloud platforms, CI systems and databases used on client work, which GitHub does not show.
 
 ## Education

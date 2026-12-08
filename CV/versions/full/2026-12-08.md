@@ -24,7 +24,7 @@ Forward Deployed Engineer leading delivery teams and bringing AI-native engineer
 - Introduced spec-driven development and AI-native engineering practices; built the AI harness and agentic workflows the team ships with, and set how people and agents work together
 - Delivered a major phase one month ahead of schedule
 
-`Kotlin` `Java` `Spring Boot` `React` `TypeScript` `Redux` `Python`
+`Kotlin` `Java` `Spring Boot` `React` `TypeScript` `Redux` `Python` `AWS`
 
 #### AI knowledge base — same client
 
@@ -72,7 +72,7 @@ Forward Deployed Engineer leading delivery teams and bringing AI-native engineer
 - Turned it into a desktop application with Electron, then did the same work with Tauri
 - Owned the CI/CD pipelines that build and release it
 
-`React` `TypeScript` `Python` `FastAPI` `Electron` `Tauri` `CI/CD`
+`React` `TypeScript` `Python` `FastAPI` `Electron` `Tauri` `AWS` `CI/CD`
 
 #### Senior Engineer, media-asset and speech-production system — audiobook publisher
 
