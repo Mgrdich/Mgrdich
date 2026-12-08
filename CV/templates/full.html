@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="cv-name" content="{{name}}">
+<meta name="cv-version" content="{{version}}">
+<title>{{title}} — CV</title>
+<style>
+  /* Provectus design system. This :root is a snapshot of the brand pack tokens (2026-12-08);
+     build.py appends the live pack (fonts + tokens) right after it, which wins when present. */
+  :root {
+    --pv-sage-50: #EEF3F0;
+    --pv-sage-200: #B8CEC4;
+    --pv-sage-600: #3B5249;
+    --pv-sage-tone-bg: #E4F1E9;
+    --pv-ink-900: #1C1F2E;
+    --pv-charcoal-500: #82827A;
+    --pv-charcoal-700: #4A4A43;
+    --pv-slate: #828598;
+    --pv-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --pv-font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --pv-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  {{brand_css}}
+  :root { --divider: #ECECEA; }
+  * { box-sizing: border-box; }
+  html { background: #E9EBEE; }
+  body {
+    position: relative;
+    margin: 2rem auto;
+    padding: 3rem 3.25rem;
+    max-width: 52rem;
+    background: #fff;
+    color: var(--pv-charcoal-700);
+    font: 9.3pt/1.4 var(--pv-font-sans);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    -webkit-font-smoothing: antialiased;
+  }
+  .logo { position: absolute; top: 3.2rem; right: 3.25rem; height: 17px; width: auto; color: var(--pv-ink-900); }
+  .wordmark { height: auto; font: 500 13pt var(--pv-font-display); }
+
+  .photo { float: left; width: 78px; height: 78px; margin: 0 1.1rem .4rem 0; object-fit: cover; border-radius: 12px; }
+  h2 { clear: both; }
+  h1 { margin: 0; font: 700 25pt/1.1 var(--pv-font-display); letter-spacing: -.02em; color: var(--pv-ink-900); }
+  h1 + p { margin: .4rem 0 0; font-size: 12pt; font-weight: 600; color: var(--pv-sage-600); }
+  h1 + p strong { font-weight: inherit; }
+  h1 + p + p { margin: .4rem 0 0; font-size: 9.5pt; color: var(--pv-charcoal-500); }
+
+  /* Section heading = DS eyebrow: mono, uppercase, wide tracking */
+  h2 {
+    margin: 1.15rem 0 .5rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid var(--divider);
+    font: 600 8pt/1.3 var(--pv-font-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pv-sage-600);
+    break-after: avoid;
+  }
+  h3 { margin: .9rem 0 0; font: 700 13.5pt/1.25 var(--pv-font-display); letter-spacing: -.01em; color: var(--pv-ink-900); break-after: avoid; }
+  h4 { margin: .5rem 0 0; font: 700 10pt/1.3 var(--pv-font-display); color: var(--pv-ink-900); break-after: avoid; }
+  p { margin: .45rem 0; }
+  p.meta {
+    margin: .2rem 0 .4rem;
+    font: 8pt/1.4 var(--pv-font-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--pv-slate);
+    break-after: avoid;
+  }
+  p.meta em { font-style: normal; }
+  strong { color: var(--pv-ink-900); }
+
+  /* Em-dash list (ds-list) */
+  ul { margin: .35rem 0; padding: 0; list-style: none; }
+  li { position: relative; margin: .18rem 0; padding-left: 1.4rem; break-inside: avoid; }
+  li::before { content: "\2014"; position: absolute; left: 0; top: 0; color: var(--pv-sage-600); }
+  li ul { margin: .15rem 0; }
+
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--pv-sage-200); text-underline-offset: 2px; }
+  code { font: .92em var(--pv-font-mono); background: var(--pv-sage-50); padding: 0 .25em; border-radius: 4px; }
+  hr { border: 0; border-top: 1px solid var(--divider); margin: 1.2rem 0; }
+
+  /* Certification chips */
+  .certifications ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  .certifications li {
+    margin: 0;
+    padding: .55rem .7rem;
+    background: var(--pv-sage-tone-bg);
+    border-radius: 12px;
+    line-height: 1.25;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .certifications li::before { content: none; }
+  .certifications li strong { display: block; font-size: 9.5pt; }
+  .certifications li em {
+    display: block;
+    margin-top: .3rem;
+    font: 7pt/1.3 var(--pv-font-mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--pv-sage-600);
+  }
+
+  /* Expertise / skills in two columns */
+  .expertise ul, .skills ul { columns: 2; column-gap: 2rem; }
+  .expertise li, .skills li { padding-left: 0; }
+  .expertise li::before, .skills li::before { content: none; }
+
+  footer {
+    margin-top: 2rem;
+    font: 7pt var(--pv-font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--pv-slate);
+    text-align: right;
+  }
+
+  @media (max-width: 40rem) {
+    body { margin: 0; padding: 1.5rem 1.25rem; box-shadow: none; }
+    .logo { display: none; }
+    .certifications ul { grid-template-columns: repeat(2, 1fr); }
+    .expertise ul, .skills ul { columns: 1; }
+  }
+  @page { size: A4; margin: 12mm 15mm; }
+  @media print {
+    html { background: none; }
+    body { margin: 0; padding: 0; max-width: none; box-shadow: none; }
+    .logo { top: .2rem; right: 0; }
+    footer { display: none; }
+  }
+</style>
+</head>
+<body>
+{{logo}}
+{{photo}}
+{{head}}
+{{sections}}
+<footer>{{name}} · {{version}}</footer>
+</body>
+</html>
