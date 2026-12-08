@@ -26,7 +26,7 @@ As tech lead of a 7-engineer delivery unit at a global live-entertainment compan
 
 - **Agentic AI:** Claude-native agent platforms, MCP servers, Claude Skills
 - **AI product delivery:** use-case discovery, Claude activations, proofs of concept
-- **Application development:** web front ends, mobile, microservices
+- **Application development:** browser, mobile, backend services and native desktop applications
 - **Modernization:** making legacy codebases AI-ready, documentation-driven refactoring
 - **Technical leadership:** client-facing tech lead, estimation, team onboarding
 - **AI-native development:** Spec-driven development, Claude Code, agent workflows
