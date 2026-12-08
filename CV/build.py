@@ -42,6 +42,8 @@ VERSIONS = ROOT / "versions"
 TEMPLATES = ROOT / "templates"
 ASSETS = ROOT / "assets"
 CHANGELOG = ROOT / "CHANGELOG.md"
+CHANGELOG_HEADER = "| Date | CV | What changed | File |"
+CHANGELOG_SEPARATOR = "| --- | --- | --- | --- |"
 NOT_A_CV = {"profile", "README", "CHANGELOG"}
 MIME = {"svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}
 BREAK = "\x01"
@@ -78,7 +80,11 @@ def to_html(md):
             hard = line.endswith("  ") or line.endswith("\\")
             parts.append(line.rstrip().rstrip("\\").rstrip() + (BREAK if hard else " "))
         body = inline("".join(parts).rstrip(" " + BREAK))
-        cls = ' class="meta"' if re.fullmatch(r"<em>[^<]*</em>", body) else ""
+        cls = ""
+        if re.fullmatch(r"<em>[^<]*</em>", body):
+            cls = ' class="meta"'
+        elif re.fullmatch(r"(<code>[^<]*</code>\s*)+", body):
+            cls = ' class="tags"'  # a line made only of `code` spans is a row of technology tags
         out.append(f"<p{cls}>{body}</p>")
         para.clear()
 
@@ -353,12 +359,15 @@ def cmd_save(args):
     md_dest = folder / f"{stem}.md"
     md_dest.write_text(text, encoding="utf-8")
 
-    entry = f"- **{stem}** · `{args.name}` · [md](versions/{args.name}/{stem}.md)"
-    if args.message:
-        entry += f" — {args.message}"
-    lines = CHANGELOG.read_text(encoding="utf-8").splitlines() if CHANGELOG.exists() else ["# CV changelog", ""]
-    at = next((i for i, line in enumerate(lines) if line.startswith("- ")), len(lines))
-    lines.insert(at, entry)
+    note = (args.message or "").replace("|", "/").replace("\n", " ")
+    row = f"| {stem} | `{args.name}` | {note} | [md](versions/{args.name}/{stem}.md) |"
+    lines = CHANGELOG.read_text(encoding="utf-8").splitlines() if CHANGELOG.exists() else []
+    if CHANGELOG_SEPARATOR not in lines:
+        lines = [l for l in lines if not l.startswith("- ")]  # drop pre-table entries
+        while lines and not lines[-1].strip():
+            lines.pop()
+        lines = (lines or ["# CV changelog"]) + ["", CHANGELOG_HEADER, CHANGELOG_SEPARATOR]
+    lines.insert(lines.index(CHANGELOG_SEPARATOR) + 1, row)
     CHANGELOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(md_dest)

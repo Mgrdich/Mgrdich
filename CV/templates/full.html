@@ -72,6 +72,19 @@
   p.meta em { font-style: normal; }
   strong { color: var(--pv-ink-900); }
 
+  /* Technology tags: a line of `code` spans under a job or project */
+  p.tags { display: flex; flex-wrap: wrap; gap: .25rem; margin: .3rem 0 .15rem; break-before: avoid; }
+  p.tags code {
+    padding: .08rem .4rem;
+    font: 7pt/1.5 var(--pv-font-mono);
+    letter-spacing: .03em;
+    color: var(--pv-sage-600);
+    background: var(--pv-sage-50);
+    border-radius: 6px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
   /* Em-dash list (ds-list) */
   ul { margin: .35rem 0; padding: 0; list-style: none; }
   li { position: relative; margin: .18rem 0; padding-left: 1.4rem; break-inside: avoid; }

@@ -12,7 +12,7 @@ Everything is in `CV/` at the repo root.
 | `CV/profile.md` | All the facts. The only place new facts are recorded. |
 | `CV/full.md` | The big CV. |
 | `CV/short.md` | The one-page Provectus card. |
-| `CV/full-technical.md` | The full CV plus a complete Technical skills section (languages, frameworks, data, AI, tooling) after the summary. For technical screens. |
+| `CV/full-technical.md` | The full CV plus a complete Technical skills section (languages, frameworks, data, AI, tooling) before Open source. For technical screens. |
 | `CV/versions/<cv>/<date>.md` | Saved versions, Markdown only. Written only by `build.py save`. |
 | `CV/preview/` | Generated HTML and PDF. Git-ignored; safe to delete. |
 | `CV/build.py` | The only way to build. Never write the HTML or PDF by hand. |
@@ -71,8 +71,10 @@ Run from the repo root. Needs only Python 3; no install step.
 - Above the first `##`: name, bold title line, contact line.
 - `## Summary`, `## Experience` (`### Role or project — Company` then an all-italic line for dates and place, then bullets), `## Certifications`, `## Expertise` or `## Skills` (detailed), `## Education`.
 - Recent work gets 3–5 bullets, older work 1–2.
-- `full-technical.md` is a copy of `full.md` with `## Technical skills` added from the detailed list in `profile.md`. When a fact changes in `full.md`, make the same change there.
+- `full-technical.md` is `full.md` with two differences: a `## Technical skills` section (from the detailed list in `profile.md`) sits between Experience and Open source, there is no Expertise section (spoken languages are the last line of Technical skills), and Certifications is one sentence instead of chips, so it stays at two pages. Everything else, tags included, matches `full.md`; when a fact changes there, make the same change here.
 - Voice: standard CV style. No "he" and no "I" as a subject; start bullets with a verb, past tense for finished work, present for ongoing. The short card stays in the third person ("He takes teams…").
+- Wherever React is listed, list TypeScript right next to it.
+- Technology tags: after a job's or project's bullets, add one line made only of code spans, such as `` `React` `TypeScript` `Kafka` ``. The template shows it as a row of small tags. List only the technologies recorded for that project in `profile.md`; no tags line when none are recorded.
 - Employer as `###`, each client or project under it as `####` with its own italic dates line. Every client engagement sits under **Provectus**; EveryMatrix is a separate employer and has no clients under it.
 
 ## Tailored versions
@@ -85,7 +87,7 @@ For "a CV for client X" or "for role Y", copy the closest file to `CV/short-<slu
 
 ## Markdown the renderer supports
 
-`#` to `####`, paragraphs, `-` lists (nest with two spaces), `---`, `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, trailing backslash for a line break. HTML comments are dropped. No tables, images or numbered lists.
+`#` to `####`, paragraphs, `-` lists (nest with two spaces), `---`, `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, trailing backslash for a line break. A paragraph made only of code spans becomes a tags row. HTML comments are dropped. No tables, images or numbered lists.
 
 ## Design: the Provectus design system
 
