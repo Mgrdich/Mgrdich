@@ -29,4 +29,4 @@ As tech lead of a 7-engineer delivery unit at a global live-entertainment compan
 - **Application development:** web front ends, mobile, microservices
 - **Modernization:** making legacy codebases AI-ready, documentation-driven refactoring
 - **Technical leadership:** client-facing tech lead, estimation, team onboarding
-- **AI-native development:** Spec-driven development, Claude Code, GitHub Copilot, agent workflows
+- **AI-native development:** Spec-driven development, Claude Code, agent workflows

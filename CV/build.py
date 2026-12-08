@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """CV build tool. Standard library only.
 
-  python3 CV/build.py preview [name] [--open] [--pdf] [--email work|personal|both|none]   <name>.md -> preview/<name>.html (all CVs if no name)
-  python3 CV/build.py save <name> [-m "note"]           freeze <name>.md as versions/<name>/<date>.{md,html,pdf}
-  python3 CV/build.py list                        show CVs and their dated versions
+  python3 CV/build.py build [name] [--pdf] [--open]          working copy -> preview/<name>.html (all CVs if no name)
+  python3 CV/build.py build <name> --version <date> [--pdf]  saved version -> preview/<name>-<date>.html
+  python3 CV/build.py save <name> [-m "note"]                freeze <name>.md as versions/<name>/<date>.md
+  python3 CV/build.py list                                   show CVs and their dated versions
 
-Email: write {{email}} in a CV where the address goes. --email work|personal|both|none (default work)
-picks which address from profile.md ("Work email" / "Personal email") is put there.
+Provectus branding: by default the wordmark (and, on the short card, the Provectus footer) is shown.
+`build --no-provectus` leaves both out and writes <name>-no-provectus.html; the layout, fonts and
+colours stay the same, and the text of the CV is not changed.
 
-Photo: when assets/photo.(jpg|png|webp) exists, every build writes two files per CV: <name>.html with
-the photo and <name>-no-photo.html without it (PDFs likewise). Without a photo there is one file.
+Only Markdown is version-controlled. HTML and PDF are always generated, into the git-ignored preview/
+folder, so there is one file to edit and one file per version. A version rebuilt later uses the
+templates as they are at that moment.
 
 A CV is any .md file in this folder except profile.md, README.md and CHANGELOG.md.
 Names starting with "short" use the one-page card template; everything else uses the full template.
@@ -34,7 +37,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PREVIEW = ROOT / "preview"
+OUT = ROOT / "preview"
 VERSIONS = ROOT / "versions"
 TEMPLATES = ROOT / "templates"
 ASSETS = ROOT / "assets"
@@ -232,14 +235,16 @@ def renders(html_path):
     return [(html_path, False)]
 
 
-def render(md_path, html_path, name, version, with_photo=True, email="work"):
+def render(md_path, html_path, name, version, with_photo=True, email="work", provectus=True):
     body, title = to_html(fill_email(md_path.read_text(encoding="utf-8"), email))
     short = name.startswith("short")
     head, sections = split_sections(body, icons=short)
     photo = asset("photo") if with_photo else None
     own_logo = ASSETS / "logo.svg"
     logo = own_logo.read_text(encoding="utf-8") if own_logo.exists() else brand()["logo"]
-    if logo:
+    if not provectus:
+        logo = ""
+    elif logo:
         logo = re.sub(r"<\?xml[^>]*\?>", "", logo).replace("<svg ", '<svg class="logo" ', 1)
     year = version[:4] if version[:4].isdigit() else str(datetime.date.today().year)
     values = {
@@ -251,7 +256,8 @@ def render(md_path, html_path, name, version, with_photo=True, email="work"):
         "sections": sections,
         "photo": f'<img class="photo" src="{photo}" alt="">' if photo else "",
         "head_class": "head" if photo else "head no-photo",
-        "logo": logo or '<span class="logo wordmark">Provectus</span>',
+        "logo": logo if logo is not None else '<span class="logo wordmark">Provectus</span>',
+        "footer": f"© {year} Provectus · All rights reserved · provectus.com" if provectus else "",
         "brand_css": brand()["css"],
     }
     template = "short.html" if short else "full.html"
@@ -303,11 +309,23 @@ def open_file(path):
     subprocess.run(["open", str(path)], check=False)
 
 
-def cmd_preview(args):
-    PREVIEW.mkdir(exist_ok=True)
+def cmd_build(args):
+    """Render HTML (and PDF) into preview/, from the working copy or from a saved version."""
+    if args.version and not args.name:
+        sys.exit("--version needs a CV name, e.g. build short --version 2026-12-08")
+    OUT.mkdir(exist_ok=True)
     for name in [args.name] if args.name else cv_names():
-        for dest, with_photo in renders(PREVIEW / f"{name}.html"):
-            render(source(name), dest, name, "draft", with_photo, args.email)
+        src, label, out_stem = source(name), "draft", name
+        if args.version:
+            src = VERSIONS / name / f"{args.version}.md"
+            if not src.exists():
+                have = ", ".join(sorted(p.stem for p in (VERSIONS / name).glob("*.md"))) or "none"
+                sys.exit(f"No version {args.version} of '{name}'. Saved versions: {have}")
+            label, out_stem = args.version, f"{name}-{args.version}"
+        if args.no_provectus:
+            out_stem += "-no-provectus"
+        for dest, with_photo in renders(OUT / f"{out_stem}.html"):
+            render(src, dest, name, label, with_photo, args.email, not args.no_provectus)
             print(dest)
             if args.pdf and (pdf := to_pdf(dest)):
                 print(pdf)
@@ -316,6 +334,8 @@ def cmd_preview(args):
 
 
 def cmd_save(args):
+    """Freeze the working copy as versions/<name>/<date>.md. Only the Markdown is stored:
+    HTML and PDF are generated from it on demand with `build <name> --version <date>`."""
     src = source(args.name)
     date = args.date or datetime.date.today().isoformat()
     folder = VERSIONS / args.name
@@ -325,23 +345,15 @@ def cmd_save(args):
     stem, n = date, 1
     while (folder / f"{stem}.md").exists():
         if (folder / f"{stem}.md").read_text(encoding="utf-8") == text:
-            for dest, with_photo in renders(folder / f"{stem}.html"):
-                render(folder / f"{stem}.md", dest, args.name, stem, with_photo, args.email)
             print(f"Unchanged since {stem}; no new version created.")
             return
         n += 1
         stem = f"{date}-{n}"
 
-    md_dest, html_dest = folder / f"{stem}.md", folder / f"{stem}.html"
+    md_dest = folder / f"{stem}.md"
     md_dest.write_text(text, encoding="utf-8")
-    outputs = renders(html_dest)
-    for dest, with_photo in outputs:
-        render(md_dest, dest, args.name, stem, with_photo, args.email)
 
-    rel = f"versions/{args.name}/{stem}"
-    entry = f"- **{stem}** · `{args.name}` · [md]({rel}.md) · [html]({rel}.html)"
-    if "{{email}}" in text:
-        entry += f" · email: {args.email}"
+    entry = f"- **{stem}** · `{args.name}` · [md](versions/{args.name}/{stem}.md)"
     if args.message:
         entry += f" — {args.message}"
     lines = CHANGELOG.read_text(encoding="utf-8").splitlines() if CHANGELOG.exists() else ["# CV changelog", ""]
@@ -350,12 +362,7 @@ def cmd_save(args):
     CHANGELOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(md_dest)
-    for dest, _ in outputs:
-        print(dest)
-        if pdf := to_pdf(dest):
-            print(pdf)
-    if args.open:
-        open_file(html_dest)
+    print(f"To get its HTML and PDF: python3 CV/build.py build {args.name} --version {stem} --pdf")
 
 
 def cmd_list(_args):
@@ -365,22 +372,23 @@ def cmd_list(_args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Preview and version CVs.")
+    parser = argparse.ArgumentParser(description="Build and version CVs.")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("preview", help="render <name>.md to preview/<name>.html (all CVs if no name)")
+    p = sub.add_parser("build", aliases=["preview"], help="render HTML/PDF into preview/ (all CVs if no name)")
     p.add_argument("name", nargs="?")
+    p.add_argument("--version", help="render a saved version (YYYY-MM-DD) instead of the working copy")
+    p.add_argument("--pdf", action="store_true", help="also write the PDF")
     p.add_argument("--open", action="store_true", help="open the result in the browser")
-    p.add_argument("--pdf", action="store_true", help="also write preview/<name>.pdf")
     p.add_argument("--email", choices=EMAIL_CHOICES, default="work", help="which address fills {{email}}")
-    p.set_defaults(func=cmd_preview)
+    p.add_argument("--no-provectus", action="store_true",
+                   help="leave out the Provectus wordmark and footer; writes <name>-no-provectus.html")
+    p.set_defaults(func=cmd_build)
 
-    p = sub.add_parser("save", help="freeze <name>.md as a dated version")
+    p = sub.add_parser("save", help="freeze <name>.md as a dated version (Markdown only)")
     p.add_argument("name")
     p.add_argument("-m", "--message", help="what changed, for the changelog")
     p.add_argument("--date", help="YYYY-MM-DD, defaults to today")
-    p.add_argument("--email", choices=EMAIL_CHOICES, default="work", help="which address fills {{email}}")
-    p.add_argument("--open", action="store_true", help="open the result in the browser")
     p.set_defaults(func=cmd_save)
 
     p = sub.add_parser("list", help="show CVs and their versions")

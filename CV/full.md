@@ -101,7 +101,7 @@ Contributing to open source since before AI coding tools.
 - **Stack:** React, TypeScript, JavaScript, AngularJS, Docker, Go
 - **Modernization:** making legacy codebases AI-ready, documentation-driven refactoring
 - **Technical leadership:** client-facing tech lead, estimation, team onboarding
-- **AI-native development:** spec-driven development, Claude Code, GitHub Copilot, agent workflows
+- **AI-native development:** spec-driven development, Claude Code, agent workflows
 
 ## Languages
 

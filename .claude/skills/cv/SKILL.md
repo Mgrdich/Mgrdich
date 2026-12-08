@@ -7,19 +7,21 @@ description: Builds, updates, tailors and versions the user's CV in the CV/ fold
 
 Everything is in `CV/` at the repo root.
 
-| File                                            | Role                                                        |
-|-------------------------------------------------|-------------------------------------------------------------|
-| `CV/profile.md`                                 | All the facts. The only place new facts are recorded.       |
-| `CV/full.md`                                    | The big CV.                                                 |
-| `CV/short.md`                                   | The one-page Provectus card.                                |
-| `CV/versions/<cv>/<date>.md` + `.html` + `.pdf` | Saved versions. Written only by `build.py save`.            |
-| `CV/build.py`                                   | The only way to build. Never write the HTML or PDF by hand. |
+| File | Role |
+| --- | --- |
+| `CV/profile.md` | All the facts. The only place new facts are recorded. |
+| `CV/full.md` | The big CV. |
+| `CV/short.md` | The one-page Provectus card. |
+| `CV/full-technical.md` | The full CV plus a complete Technical skills section (languages, frameworks, data, AI, tooling) after the summary. For technical screens. |
+| `CV/versions/<cv>/<date>.md` | Saved versions, Markdown only. Written only by `build.py save`. |
+| `CV/preview/` | Generated HTML and PDF. Git-ignored; safe to delete. |
+| `CV/build.py` | The only way to build. Never write the HTML or PDF by hand. |
 
 ## Workflow
 
 1. **New fact?** Add it to `CV/profile.md` first.
 2. **Edit** `CV/full.md` and/or `CV/short.md`.
-3. **Build a draft** with `preview` (below) and look at it.
+3. **Build** with `build` (below) and look at the result.
 4. **Save only when the user says so** ("save", "snapshot", "this is the one") with `save`. Report the paths it prints.
 
 Iterating is steps 2–3 in a loop. Do not save on every edit.
@@ -28,19 +30,22 @@ Iterating is steps 2–3 in a loop. Do not save on every edit.
 
 Run from the repo root. Needs only Python 3; no install step.
 
-| Goal                                   | Command                                                      | Output                                                                            |
-|----------------------------------------|--------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| Draft HTML of every CV                 | `python3 CV/build.py preview`                                | `CV/preview/<name>.html`                                                          |
-| Draft of one CV, opened in the browser | `python3 CV/build.py preview short --open`                   | `CV/preview/short.html`                                                           |
-| Draft with PDF                         | `python3 CV/build.py preview short --pdf`                    | adds `CV/preview/short.pdf`                                                       |
-| Dated version                          | `python3 CV/build.py save short -m "what changed / who for"` | `CV/versions/short/<YYYY-MM-DD>.md`, `.html`, `.pdf` and a `CV/CHANGELOG.md` line |
-| What exists                            | `python3 CV/build.py list`                                   | CV names and their saved dates                                                    |
+| Goal | Command | Output |
+| --- | --- | --- |
+| HTML of every CV's working copy | `python3 CV/build.py build` | `CV/preview/<name>.html` |
+| One CV, with PDF, opened in the browser | `python3 CV/build.py build short --pdf --open` | `CV/preview/short.html`, `.pdf` |
+| Without Provectus branding | `python3 CV/build.py build full --no-provectus --pdf` | `CV/preview/full-no-provectus.html`, `.pdf` |
+| Save a dated version | `python3 CV/build.py save short -m "what changed / who for"` | `CV/versions/short/<YYYY-MM-DD>.md` and a `CV/CHANGELOG.md` line |
+| HTML and PDF of a saved version | `python3 CV/build.py build short --version 2026-12-08 --pdf` | `CV/preview/short-2026-12-08.html`, `.pdf` |
+| What exists | `python3 CV/build.py list` | CV names and their saved dates |
 
-- The Markdown file is the source; the script turns it into HTML with `CV/templates/short.html` (names starting with `short`) or `CV/templates/full.html` (everything else).
-- `CV/preview/` is git-ignored scratch output; `CV/versions/` is the tracked history.
-- `save` uses today's date. A second save the same day becomes `<date>-2`; an unchanged CV is not saved again.
-- **Photo and no-photo:** when `CV/assets/photo.(jpg|png|webp)` exists, every build writes two files per CV, `<name>.html` with the photo and `<name>-no-photo.html` without it, and the same pair of PDFs. With no photo file there is one output. Nothing in the Markdown changes between them.
-- **Email:** a CV shows an address only where its Markdown has `{{email}}`. Add `--email work`, `personal`, `both` or `none` to `preview` or `save` to choose which address from `profile.md` (`Work email`, `Personal email`) fills it; the default is `work`. A missing address is left out and the build says so. Ask which one to use before saving a version to send.
+- **Only Markdown is the source and only Markdown is versioned.** Edit one `.md`; HTML and PDF are always generated from it and never committed. Do not add generated files to git.
+- The script turns Markdown into HTML with `CV/templates/short.html` (names starting with `short`) or `CV/templates/full.html` (everything else).
+- `save` uses today's date. A second save the same day becomes `<date>-2`; an unchanged CV is not saved again. After `save`, offer to commit.
+- A saved version rebuilt later uses the templates, photo and brand pack as they are then. Its text is frozen; its look is not. If the user needs the exact file that was sent, tell them to keep that PDF themselves.
+- **With or without Provectus:** the default output carries the Provectus wordmark and, on the short card, the Provectus footer. `--no-provectus` leaves both out and writes `<name>-no-provectus.html`. Layout, fonts and colours stay the same, and the text is not touched: Provectus still appears wherever the Markdown names it as an employer. Use the default for anything sent on behalf of Provectus and `--no-provectus` for personal use (job applications, a personal site); ask if it is not clear which one is wanted.
+- **Photo and no-photo:** when `CV/assets/photo.(jpg|png|webp)` exists, every build writes two files per CV, `<name>.html` with the photo and `<name>-no-photo.html` without it, and the same pair of PDFs with `--pdf`. With no photo file there is one output. Nothing in the Markdown changes between them.
+- **Email:** a CV shows an address only where its Markdown has `{{email}}`. Add `--email work`, `personal`, `both` or `none` to `build` to choose which address from `profile.md` (`Work email`, `Personal email`) fills it; the default is `work`. A missing address is left out and the build says so. Ask which one to use before building a file to send.
 - PDFs are printed by headless Chrome (or Chromium, Edge, Brave). If none is installed the script says so and still writes the HTML; tell the user to open it and print.
 - **Check the result after building.** Read the script's output for errors, then confirm the short PDF is exactly one page (build with `--pdf` and read the PDF, or open the HTML). If it spills to a second page, shorten the text in `short.md`; do not shrink the fonts.
 
@@ -54,7 +59,7 @@ Run from the repo root. Needs only Python 3; no install step.
 
 ## The two CVs
 
-**`short.md`** must fit one 1280×720 card. After every edit, preview it and check nothing overflows.
+**`short.md`** must fit one 1280×720 card. After every edit, build it and check nothing overflows.
 
 - Above the first `##`: name, bold title, optional tagline paragraph, then a one-item list with the featured certification.
 - `## Relevant experience`: at most 7 bullets, at most two lines each, third person, outcome first, year in parentheses at the end.
@@ -66,12 +71,13 @@ Run from the repo root. Needs only Python 3; no install step.
 - Above the first `##`: name, bold title line, contact line.
 - `## Summary`, `## Experience` (`### Role or project — Company` then an all-italic line for dates and place, then bullets), `## Certifications`, `## Expertise` or `## Skills` (detailed), `## Education`.
 - Recent work gets 3–5 bullets, older work 1–2.
+- `full-technical.md` is a copy of `full.md` with `## Technical skills` added from the detailed list in `profile.md`. When a fact changes in `full.md`, make the same change there.
 - Voice: standard CV style. No "he" and no "I" as a subject; start bullets with a verb, past tense for finished work, present for ongoing. The short card stays in the third person ("He takes teams…").
 - Employer as `###`, each client or project under it as `####` with its own italic dates line. Every client engagement sits under **Provectus**; EveryMatrix is a separate employer and has no clients under it.
 
 ## Tailored versions
 
-For "a CV for client X" or "for role Y", copy the closest file to `CV/short-<slug>.md` or `CV/full-<slug>.md`, reorder and reword for that audience, then preview and save as usual. Any name starting with `short` uses the card template.
+For "a CV for client X" or "for role Y", copy the closest file to `CV/short-<slug>.md` or `CV/full-<slug>.md`, reorder and reword for that audience, then build and save as usual. Any name starting with `short` uses the card template.
 
 ## Comparing versions
 
@@ -86,14 +92,13 @@ For "a CV for client X" or "for role Y", copy the closest file to `CV/short-<slu
 Both templates follow the Provectus design system, and `build.py` takes the brand values from its source rather than from copies:
 
 - At build time it finds the brand pack of the installed `provectus-brand-voice` plugin (or `$BRAND_PACK`), reads `tokens.json`, `brand.json` and the wordmark, and embeds the palette, Plus Jakarta Sans, JetBrains Mono and the logo into the HTML. Each build prints a `Brand: Provectus design system from …` line; check it is there.
-- If it prints `Brand pack not found`, the output falls back to the token snapshot in the templates, system fonts and a text wordmark. Tell the user; do not save a version in that state unless they accept it.
+- If it prints `Brand pack not found`, the output falls back to the token snapshot in the templates, system fonts and a text wordmark. Tell the user; do not send out a file built in that state unless they accept it.
 - What the templates apply: ink-900 panel and headings, sage-600 accents, sage-tone chips for certifications, em-dash lists, mono uppercase labels for section headings and dates, 12px radius, Lucide icons at stroke 1.5 on the short card's section headings.
 
 When changing the look (`CV/templates/full.html`, `CV/templates/short.html`):
 
 - Load the `provectus-brand-voice:design-build` skill first and follow its reference for tokens and rules. Use `var(--pv-*)` tokens only: no new colours, no other typefaces, no emoji or non-Lucide icons, no indigo.
 - Do not recolour or redraw the wordmark. `CV/assets/logo.svg` overrides the pack's wordmark only if the user supplies one.
-- Saved versions keep the look they were rendered with.
 
 For wording, the `provectus-brand-voice:voice` skill checks text against the Provectus voice. Use it when the user asks how the CV reads; do not rewrite their text unasked.
 
