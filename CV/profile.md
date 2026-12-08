@@ -115,8 +115,15 @@ High level (used on the short card):
 
 Detailed (languages, frameworks, cloud, tools; used on the full CV):
 
-- Known so far: React, JavaScript, TypeScript, AngularJS, jQuery, Docker, Go. Sources: LinkedIn and GitHub.
-- TODO: the full list I would be interviewed on (back-end languages, cloud, databases, testing, CI).
+Collected from GitHub (own repositories and merged pull requests) and LinkedIn on 2026-12-08. Remove anything I would not want to be interviewed on.
+
+- **Languages:** TypeScript, JavaScript, Go, Python, Java, Kotlin
+- **Front end:** React, Redux, React Query, Next.js, Vue and Nuxt, AngularJS, jQuery, React Native, Electron, styled-components, Material UI, Vite
+- **Back end:** Node.js, Express, Spring Boot, REST APIs, WebSockets (socket.io), microservices
+- **Data and messaging:** Apache Kafka (through Kafka UI), MongoDB, Redis, MySQL, RabbitMQ, Firebase
+- **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development, GitHub Copilot
+- **Tooling:** Docker, Git and GitHub Actions, pnpm, React Testing Library
+- TODO: cloud platforms, CI systems and databases used on client work, which GitHub does not show.
 
 ## Education
 
