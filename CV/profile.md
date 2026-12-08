@@ -33,6 +33,7 @@ Source for employers, titles and dates: LinkedIn screenshots supplied 2026-12-08
   - Defined, documented and promoted standards for code quality, structure and design consistency.
   - Code reviews and mentoring for junior and mid-level engineers; internal talks and documentation.
   - LinkedIn skill tags: React.js, Docker (+8 not visible).
+  - Rule from me (2026-12-08): wherever React is listed, list TypeScript next to it.
 
 **EveryMatrix Ltd** — Frontend Developer, full-time, 2019-04 – 2022-03, Armenia. Details at the end of this section.
 
@@ -44,13 +45,15 @@ Source for employers, titles and dates: LinkedIn screenshots supplied 2026-12-08
 - The unit is one of the top performers by value delivered across the client's engineering organization, as the customer's own reports show.
 - How: brought in spec-driven development and the newest AI-native engineering practices, built the AI harness and agentic workflows the team ships with, and set how people and agents work together.
 - The team delivered a major phase one month ahead of schedule.
-- TODO: stack, scale, the numbers behind "top performer".
+- Stack: Kotlin, Java, Spring Boot, React, TypeScript, Redux; Python for plugins and scripts.
+- TODO: scale, the numbers behind "top performer".
 
 ### AI knowledge base, same client
 
 - Secured the proof of concept and owned the build of an AI knowledge base over the client's microservices landscape, so engineers can query how services fit together.
 - Status: in use across the whole company, distributed through the plugin marketplace with tools he created. (The company is the ticketing client; confirmed 2026-12-08.)
-- TODO: dates, stack, how many services / users.
+- Stack: Python, qmd, Bash.
+- TODO: dates, how many services / users.
 
 ### Enterprise Claude activations (2026)
 
@@ -58,6 +61,10 @@ Source for employers, titles and dates: LinkedIn screenshots supplied 2026-12-08
 - Takes teams from use-case discovery to agents running in daily work.
 - Builds the MCP servers that connect Claude to company systems and share approved agents and skills across teams.
 - Two activations so far.
+- Built the workshop tool used in the activations: it onboards everyone who takes part on how to use agentic tools and keeps data on the participants. Built and deployed end to end by me.
+  - Stack (checked in the repository 2026-12-08): TypeScript on Cloudflare Workers, Cloudflare D1 databases, static assets served by the Worker, scheduled (cron) triggers, email one-time-code sign-in, custom domains, GitHub Actions CI, Playwright end-to-end tests.
+  - Note: I said "CloudFront" when describing it; the repository deploys to Cloudflare, so the CVs say Cloudflare. Confirm.
+- Stack: Claude, Claude Code, MCP servers, Claude Skills.
 - TODO: team sizes, what the agents do, measured results.
 
 ### CI for the agentic era (concept, in pilot)
@@ -65,26 +72,41 @@ Source for employers, titles and dates: LinkedIn screenshots supplied 2026-12-08
 - Problem: when agent factories open pull requests faster than people can review them, review, testing and merge become the bottleneck.
 - His concept has agents review, test and gate changes at that volume. He is piloting it on a production codebase.
 - Early result: promising. Developers get their merge requests merged faster and lose less time waiting.
+- Stack: Claude Agent SDK and Claude Code workflows; LangChain and LangGraph used in the research for it. Needs an understanding of each language in the codebase and how its build process works.
 - TODO: since when, numbers.
 
 ### Internal agentic development framework
 
 - Built the MCP server that lets coding agents pull approved agents and skills from a shared plugin repository.
+- Stack: TypeScript and the MCP library (SDK).
 - TODO: dates, adoption.
 
 ### AI strategy engagement, location-intelligence company (2025)
 
-- Contributor.
-- TODO: what was delivered.
+- Applied Anthropic's way of development and deployment process to the client.
+- TODO: what was delivered, team size.
 
-### Media-asset and speech-production system, audiobook publisher (2022 – 2025)
+### Web-based media workspace, media production company (2023 – 2025)
+
+Client is confidential: say "media production company". Came after the media-asset/SSML project, so it is listed above it (newest first).
+
+- Role: Principal Engineer on the team.
+- The product: a very large browser application for video annotation, with its own file system and video conferencing; in effect an operating system on the web.
+- My part: created a big event-driven platform for communication between the large applications inside it (file system, notifications, inbox and others).
+- My part: turned it into a desktop application with Electron, did the same work with Tauri, and handled all of its CI/CD pipeline.
+- Related public trace: the Electron and `window.open` issues I filed upstream in mid-2023 (see Open source).
+- Stack: React, TypeScript, Python, FastAPI, Electron, Tauri.
+- TODO: what the pipelines ran on, team size.
+
+### Media-asset and speech-production system, audiobook publisher (2022 – 2023)
 
 One project, not two: the SSML editor is part of the media-asset system (confirmed 2026-12-08). The client is an audiobook publisher that is part of a media group.
 
 - Role: Senior Engineer. Built and ran the system.
 - Built a text-to-speech engine, annotation that follows the book while it is being read, and text-to-speech features that let the same text be read in different ways.
 - 2022: built the web-based SSML editor for speech production, then added role-based review workflows.
-- TODO: stack, scale.
+- Stack: React, TypeScript, inline SVG, Quill.
+- TODO: back end and speech service, scale.
 
 ### EveryMatrix Ltd — Frontend Developer (2019-04 – 2022-03, Armenia)
 
@@ -118,11 +140,11 @@ Detailed (languages, frameworks, cloud, tools; used on the full CV):
 Collected from GitHub (own repositories and merged pull requests) and LinkedIn on 2026-12-08. Remove anything I would not want to be interviewed on.
 
 - **Languages:** TypeScript, JavaScript, Go, Python, Java, Kotlin
-- **Front end:** React, Redux, React Query, Next.js, Vue and Nuxt, AngularJS, jQuery, React Native, Electron, styled-components, Material UI, Vite
-- **Back end:** Node.js, Express, Spring Boot, REST APIs, WebSockets (socket.io), microservices
-- **Data and messaging:** Apache Kafka (through Kafka UI), MongoDB, Redis, MySQL, RabbitMQ, Firebase
+- **Front end:** React, Redux, React Query, Next.js, Vue and Nuxt, AngularJS, jQuery, React Native, Electron, Tauri, styled-components, Material UI, Vite
+- **Back end:** Node.js, Express, Spring Boot, FastAPI, Cloudflare Workers, REST APIs, WebSockets (socket.io), microservices
+- **Data and messaging:** Apache Kafka (through Kafka UI), MongoDB, Redis, MySQL, RabbitMQ, Firebase, Cloudflare D1
 - **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development
-- **Tooling:** Docker, Git and GitHub Actions, pnpm, React Testing Library
+- **Tooling:** Docker, Git and GitHub Actions, pnpm, React Testing Library, Playwright
 - TODO: cloud platforms, CI systems and databases used on client work, which GitHub does not show.
 
 ## Education
