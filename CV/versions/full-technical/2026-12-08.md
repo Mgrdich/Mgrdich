@@ -26,7 +26,7 @@ Forward Deployed Engineer leading delivery teams and bringing AI-native engineer
 - Introduced spec-driven development and AI-native engineering practices; built the AI harness and agentic workflows the team ships with, and set how people and agents work together
 - Delivered a major phase one month ahead of schedule
 
-`Kotlin` `Java` `Spring Boot` `React` `TypeScript` `Redux` `Python`
+`Kotlin` `Java` `Spring Boot` `React` `TypeScript` `Redux` `Python` `AWS`
 
 #### AI knowledge base — same client
 
@@ -74,7 +74,7 @@ Forward Deployed Engineer leading delivery teams and bringing AI-native engineer
 - Turned it into a desktop application with Electron, then did the same work with Tauri
 - Owned the CI/CD pipelines that build and release it
 
-`React` `TypeScript` `Python` `FastAPI` `Electron` `Tauri` `CI/CD`
+`React` `TypeScript` `Python` `FastAPI` `Electron` `Tauri` `AWS` `CI/CD`
 
 #### Senior Engineer, media-asset and speech-production system — audiobook publisher
 
@@ -103,7 +103,7 @@ Forward Deployed Engineer leading delivery teams and bringing AI-native engineer
 - **Back end:** Node.js, Express, Spring Boot, FastAPI, Cloudflare Workers, REST APIs, WebSockets, microservices
 - **Data and messaging:** Apache Kafka (through Kafka UI), MongoDB, Redis, MySQL, RabbitMQ, Firebase, Cloudflare D1
 - **AI and agents:** Claude, Claude Code, MCP servers, Claude Skills, LangChain, LangGraph, agentic workflows, spec-driven development
-- **Tooling:** Docker, Git and GitHub Actions, pnpm, React Testing Library, Playwright
+- **Cloud and tooling:** AWS, Docker, Git and GitHub Actions, pnpm, React Testing Library, Playwright
 - **Spoken languages:** English, Arabic and Armenian (native), French (beginner)
 
 ## Open source, since before AI coding tools
